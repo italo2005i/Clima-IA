@@ -320,6 +320,256 @@ def obtener_alertas():
 # CONTEXTO INTELIGENTE SEGÚN LA CONSULTA
 # ==========================================================
 
+
+
+def consultar_anomalias_directas(mensaje):
+
+    import re
+
+    texto = normalizar(mensaje)
+
+    # Identificar consultas sobre anomalías.
+    if not any(palabra in texto for palabra in [
+        "anomalia",
+        "alerta climatica",
+        "alerta estadistica"
+    ]):
+        return None
+
+    # Diferenciar alertas oficiales.
+    if "oficial" in texto or "senamhi" in texto:
+        return (
+            "Clima-IA dispone de registros de anomalías "
+            "estadísticas, no de alertas oficiales. "
+            "Consulta los canales oficiales del SENAMHI."
+        )
+
+    # Las consultas te?ricas siguen utilizando la IA.
+    if any(palabra in texto for palabra in [
+        "que es",
+        "que son",
+        "por que",
+        "como se producen",
+        "como se detectan",
+        "como prevenir",
+        "que significa",
+        "explica",
+        "causas",
+        "consecuencias"
+    ]):
+        return None
+
+    ruta = RUTAS["alertas"]
+
+    if not ruta.exists():
+        return "El archivo de anomalías no está disponible."
+
+    try:
+
+        df = pd.read_csv(ruta)
+
+        df["fecha"] = pd.to_datetime(
+            df["fecha"],
+            errors="coerce"
+        )
+
+        df = df.dropna(subset=["fecha"])
+
+        if df.empty:
+            return "No existen registros válidos disponibles."
+
+        fecha_inicio = df["fecha"].min().date()
+        fecha_fin = df["fecha"].max().date()
+
+        hoy = datetime.now(
+            ZoneInfo(ZONA_HORARIA)
+        ).date()
+
+        anios = [
+            int(anio)
+            for anio in re.findall(
+                r"\b(?:19|20)\d{2}\b",
+                texto
+            )
+        ]
+
+        seleccion = df.copy()
+
+        periodo = f"{fecha_inicio} hasta {fecha_fin}"
+
+        # Filtrar intervalos de años.
+        if len(anios) >= 2:
+
+            inicio = min(anios)
+            fin = max(anios)
+
+            seleccion = seleccion[
+                seleccion["fecha"].dt.year.between(
+                    inicio, fin
+                )
+            ]
+
+            periodo = f"{inicio} hasta {fin}"
+
+        # Filtrar un año espec?fico.
+        elif len(anios) == 1:
+
+            anio = anios[0]
+
+            if "hasta" in texto:
+
+                seleccion = seleccion[
+                    seleccion["fecha"].dt.year <= anio
+                ]
+
+                periodo = f"Hasta {anio}"
+
+            elif "desde" in texto:
+
+                seleccion = seleccion[
+                    seleccion["fecha"].dt.year >= anio
+                ]
+
+                periodo = f"Desde {anio}"
+
+            else:
+
+                seleccion = seleccion[
+                    seleccion["fecha"].dt.year == anio
+                ]
+
+                periodo = str(anio)
+
+        # Consultar informaci?n reciente.
+        elif any(palabra in texto for palabra in [
+            "reciente",
+            "actual",
+            "hoy",
+            "esta semana",
+            "ultimos siete dias",
+            "ultimos 7 dias"
+        ]):
+
+            inicio = (
+                hoy if "hoy" in texto
+                else hoy - timedelta(days=6)
+            )
+
+            seleccion = seleccion[
+                (seleccion["fecha"].dt.date >= inicio)
+                & (seleccion["fecha"].dt.date <= hoy)
+            ]
+
+            periodo = f"{inicio} hasta {hoy}"
+
+        # Filtrar categor?as.
+        categorias = []
+
+        if "temperatura" in texto:
+            categorias.append("temperatura")
+
+        if "radiacion" in texto:
+            categorias.append("radiacion_solar")
+
+        if any(palabra in texto for palabra in [
+            "precipitacion", "lluvia"
+        ]):
+            categorias.append("precipitacion")
+
+        if categorias:
+
+            seleccion = seleccion[
+                seleccion["categoria"].isin(categorias)
+            ]
+
+        if seleccion.empty:
+
+            return (
+                f"No se encontraron registros para "
+                f"el periodo consultado: {periodo}.\n\n"
+                f"Los registros disponibles abarcan desde "
+                f"{fecha_inicio} hasta {fecha_fin}.\n\n"
+                "La ausencia de registros no demuestra "
+                "que no hayan ocurrido anomalías."
+            )
+
+        # Año con mayor cantidad de anomalías.
+        if any(p in texto.split() for p in ("ano", "anio", "anos", "anios")) and any(
+            palabra in texto for palabra in [
+                "mas", "mayor"
+            ]
+        ):
+
+            conteo = (
+                seleccion["fecha"].dt.year.value_counts()
+            )
+
+            maximo = int(conteo.max())
+
+            mejores = conteo[
+                conteo == maximo
+            ].index.tolist()
+
+            lista = ", ".join(
+                str(anio) for anio in sorted(mejores)
+            )
+
+            return (
+                f"Año(s) con más anomalías: {lista}.\n"
+                f"Cantidad por año: {maximo} registros.\n"
+                f"Periodo consultado: {periodo}.\n"
+                "Fuente: registros históricos de Clima-IA."
+            )
+
+        # Construir respuesta con datos reales.
+        respuesta = (
+            "**Anomalías climáticas en Huánuco, Perú**\n\n"
+            f"Periodo consultado: {periodo}.\n\n"
+            f"**Total: {len(seleccion)} registros.**\n\n"
+        )
+
+        tipos = seleccion["tipo_alerta"].value_counts()
+
+        for tipo, cantidad in tipos.items():
+
+            respuesta += (
+                f"- {tipo}: {cantidad} registros.\n"
+            )
+
+        respuesta += "\n**Distribución por fuente:**\n"
+
+        fuentes = seleccion["fuente"].value_counts()
+
+        for fuente, cantidad in fuentes.items():
+
+            respuesta += (
+                f"- {fuente}: {cantidad} registros.\n"
+            )
+
+        ultima_fecha = seleccion["fecha"].max().date()
+
+        respuesta += (
+            f"\nÚltimo registro de la selección: "
+            f"{ultima_fecha}.\n\n"
+            "Fuente: registros históricos de Clima-IA.\n\n"
+            "Son anomalías estadísticas, no alertas "
+            "meteorológicas oficiales. Los valores del "
+            "archivo están normalizados y no representan "
+            "directamente grados Celsius ni milímetros."
+        )
+
+        return respuesta
+
+    except Exception as error:
+
+        print(f"Error consultando anomalías: {error}")
+
+        return (
+            "No fue posible procesar los registros "
+            "de anomalías climáticas."
+        )
+
+
 def obtener_contexto_climatico(mensaje=""):
 
     texto = normalizar(mensaje)

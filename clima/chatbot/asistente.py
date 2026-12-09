@@ -20,7 +20,10 @@ from .configuracion import (
     RUTA_QWEN_ANTERIOR
 )
 
-from .contexto_climatico import obtener_contexto_climatico
+from .contexto_climatico import (
+    obtener_contexto_climatico,
+    consultar_anomalias_directas
+)
 from ..apis.pronostico_actual import obtener_pronostico_actual
 
 
@@ -537,6 +540,14 @@ class AsistenteClimatico:
             return "Por favor, escribe una consulta."
 
         mensaje = mensaje.strip()
+
+        respuesta_anomalias = consultar_anomalias_directas(mensaje)
+
+        if respuesta_anomalias is not None:
+
+            print('Respuesta estad?stica directa de Clima-IA')
+
+            return respuesta_anomalias
 
         respuesta_directa = None
 
