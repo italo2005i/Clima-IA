@@ -27,6 +27,8 @@ from .contexto_climatico import (
 from ..apis.pronostico_actual import obtener_pronostico_actual
 
 
+from .contexto_climatico import consultar_fuentes_directas
+
 class AsistenteClimatico:
 
     MESES = {
@@ -540,6 +542,10 @@ class AsistenteClimatico:
             return "Por favor, escribe una consulta."
 
         mensaje = mensaje.strip()
+
+        respuesta_fuentes = consultar_fuentes_directas(mensaje)
+        if respuesta_fuentes is not None:
+            return respuesta_fuentes
 
         respuesta_anomalias = consultar_anomalias_directas(mensaje)
 

@@ -102,32 +102,141 @@ class QwenChatbot:
 
         self.cargar_modelo()
 
-        instrucciones = (
-            INSTRUCCIONES_CLIMA
-            + "\n\nREGLAS IMPORTANTES:\n"
-            "Responde siempre en español.\n"
-            "Utiliza los datos proporcionados.\n"
-            "Los datos pertenecen al sistema Clima-IA.\n"
-            "Puedes consultar información mediante "
-            "los datos que recibe tu mensaje.\n"
-            "No digas que no tienes acceso a los datos "
-            "cuando estos aparecen en el contexto.\n"
-            "No inventes fechas, temperaturas ni resultados.\n"
-            "Diferencia datos históricos de pronósticos actuales.\n"
-            "Responde de manera clara, breve y precisa.\n"
+        import re
+        import unicodedata
+
+        pregunta = "".join(
+            c for c in unicodedata.normalize("NFD", mensaje.lower())
+            if unicodedata.category(c) != "Mn"
         )
 
-        # Separar los datos de las instrucciones.
+        pregunta = re.sub(r"\bfonemo\b", "fenomeno", pregunta)
+        pregunta = re.sub(r"\bfenemo\b", "fenomeno", pregunta)
+        pregunta = pregunta.replace("fenomeno del nino", "fenomeno de el nino")
 
-        contenido_usuario = (
-            f"DATOS DISPONIBLES DEL SISTEMA CLIMA-IA:\n"
-            f"{contexto}\n\n"
-            f"PREGUNTA DEL USUARIO:\n"
-            f"{mensaje}\n\n"
-            "Responde la pregunta utilizando los datos "
-            "anteriores cuando sean relevantes. "
-            "Si los datos son insuficientes, indícalo."
+        instrucciones = """
+Eres Clima-IA, especialista en clima y medioambiente.
+Responde en espanol, de forma natural, clara y precisa.
+
+Puedes explicar fenomenos climaticos, lluvia acida,
+El Nino, La Nina, contaminacion, cambio climatico,
+radiacion UV, desastres naturales, salud ambiental,
+prevencion del dengue y otros temas relacionados.
+
+Para explicar conceptos utiliza conocimientos cientificos.
+No necesitas pronosticos ni mediciones para explicar conceptos.
+
+Cuando recibas datos reales, respeta sus cifras y fechas.
+No inventes mediciones ni resultados.
+
+Los modelos propios predicen solamente temperatura,
+precipitacion y radiacion solar.
+
+Si la pregunta no tiene relacion con clima o ambiente,
+responde:
+Lo siento, soy Clima-IA. Esta inteligencia artificial
+esta dedicada exclusivamente al clima, la meteorologia
+y el medioambiente.
+
+Puedes saludar y explicar tus capacidades.
+"""
+
+        fuera_de_tema = (
+            "como hacer chaufa",
+            "como preparar chaufa",
+            "como hacer ceviche",
+            "como preparar ceviche",
+            "como programar",
+            "como progamar",
+            "ensename python",
+            "dame una receta"
         )
+
+        if any(p in pregunta for p in fuera_de_tema):
+            return (
+                "Lo siento, soy Clima-IA. Esta inteligencia "
+                "artificial esta dedicada exclusivamente al "
+                "clima, la meteorologia y el medioambiente."
+            )
+
+        temas = (
+            "lluvia acida", "lluvias acidas",
+            "el nino", "la nina", "dengue",
+            "efecto invernadero", "capa de ozono",
+            "nubes", "contaminacion",
+            "cambio climatico", "radiacion uv",
+            "calentamiento global"
+        )
+
+        teorica = any(p in pregunta for p in (
+            "que es", "que son", "como cuid",
+            "como preven", "como proteg", "como se",
+            "por que", "como afecta", "explica"
+        ))
+
+        if teorica and any(t in pregunta for t in temas):
+
+            contexto = ""
+
+            conocimiento = []
+
+            if "el nino" in pregunta:
+                conocimiento.append(
+                    "El Nino es el calentamiento anormal "
+                    "del Pacifico ecuatorial central y oriental. "
+                    "Modifica los patrones atmosfericos "
+                    "y las precipitaciones."
+                )
+
+            if "la nina" in pregunta:
+                conocimiento.append(
+                    "La Nina es el enfriamiento anormal "
+                    "del Pacifico ecuatorial central y oriental."
+                )
+
+            if "lluvia acida" in pregunta or "lluvias acidas" in pregunta:
+                conocimiento.append(
+                    "La lluvia acida se origina principalmente "
+                    "por reacciones atmosfericas del dioxido "
+                    "de azufre y los oxidos de nitrogeno. "
+                    "Puede afectar ecosistemas, suelos y agua. "
+                    "La contaminacion atmosferica asociada "
+                    "puede perjudicar la salud respiratoria. "
+                    "Conviene seguir los avisos de calidad del aire."
+                )
+
+            if "dengue" in pregunta:
+                conocimiento.append(
+                    "El dengue se transmite por mosquitos Aedes. "
+                    "Elimina recipientes con agua estancada, "
+                    "tapa depositos de agua y utiliza repelente "
+                    "y ropa protectora."
+                )
+
+            if "nubes" in pregunta:
+                conocimiento.append(
+                    "Las nubes se forman cuando el aire humedo "
+                    "se enfria y el vapor de agua se condensa "
+                    "en gotas o cristales de hielo."
+                )
+
+            contenido_usuario = (
+                "Pregunta: " + pregunta + "\n"
+                + "Informacion cientifica de referencia:\n"
+                + "\n".join(conocimiento)
+                + "\nResponde directamente a la pregunta. "
+                "No inventes detalles."
+            )
+
+        else:
+
+            contenido_usuario = (
+                "Pregunta: " + mensaje + "\n\n"
+                + "Datos disponibles:\n" + contexto
+                + "\nUtiliza los datos cuando correspondan. "
+                "Para conceptos generales usa tus conocimientos. "
+                "Responde sin inventar cifras."
+            )
 
         mensajes = [
             {

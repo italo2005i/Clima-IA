@@ -570,6 +570,360 @@ def consultar_anomalias_directas(mensaje):
         )
 
 
+
+
+def resumen_fuente(nombre, ruta, limite=5):
+
+    try:
+        if not ruta.exists():
+            return f"{nombre}: datos no disponibles."
+
+        df = pd.read_csv(ruta)
+
+        if df.empty:
+            return f"{nombre}: no existen registros."
+
+        resultado = [
+            nombre,
+            f"Total de registros: {len(df)}",
+            "Variables disponibles: " + ", ".join(df.columns)
+        ]
+
+        for columna in df.columns:
+            if normalizar(columna) in ("fecha", "date", "datetime"):
+                fechas = pd.to_datetime(
+                    df[columna], errors="coerce"
+                ).dropna()
+
+                if not fechas.empty:
+                    resultado.append(
+                        f"Periodo: {fechas.min().date()} "
+                        f"hasta {fechas.max().date()}"
+                    )
+                    df = df.assign(
+                        _fecha_orden=pd.to_datetime(
+                            df[columna], errors="coerce"
+                        )
+                    ).sort_values(
+                        "_fecha_orden", ascending=False
+                    ).drop(columns="_fecha_orden")
+
+                break
+
+        resultado.append("Muestra de registros:")
+        resultado.append(
+            df.head(limite).to_string(index=False)
+        )
+
+        return "\n".join(resultado)
+
+    except Exception:
+        return f"{nombre}: no fue posible leer los datos."
+
+
+
+
+def consultar_openaq_actual():
+
+    from ..apis.openaq import OpenAQAPI
+
+    try:
+        api = OpenAQAPI()
+        estaciones = api.obtener_estaciones()
+
+        if not estaciones:
+            return (
+                "OpenAQ: no se encontraron estaciones "
+                "en un radio de 25 km alrededor de Huanuco. "
+                "Esto no significa que el aire este libre "
+                "de contaminacion."
+            )
+
+        resultado = [
+            "Calidad del aire - OpenAQ",
+            f"Estaciones encontradas: {len(estaciones)}",
+            "Ultimas mediciones disponibles:"
+        ]
+
+        cantidad = 0
+        errores = 0
+
+        for estacion in estaciones[:3]:
+
+            sensores = {
+                s["id"]: s.get("parameter", {})
+                for s in estacion.get("sensors", [])
+                if "id" in s
+            }
+
+            try:
+                datos = api.consultar(
+                    f"locations/{estacion['id']}/latest",
+                    {"limit": 100}
+                )
+
+                for fila in datos.get("results", []):
+
+                    parametro = sensores.get(
+                        fila.get("sensorsId"), {}
+                    )
+
+                    nombre = parametro.get("name", "")
+
+                    if nombre.lower() not in api.CONTAMINANTES:
+                        continue
+
+                    valor = fila.get("value")
+
+                    if valor is None:
+                        continue
+
+                    unidad = parametro.get("units", "")
+                    fecha = fila.get("datetime", {}).get(
+                        "utc", "Sin fecha"
+                    )
+
+                    resultado.append(
+                        f"- {estacion.get('name')}: "
+                        f"{nombre.upper()} = {valor} {unidad}. "
+                        f"Fecha UTC: {fecha}"
+                    )
+
+                    cantidad += 1
+
+            except Exception:
+                errores += 1
+
+        if cantidad == 0:
+            resultado.append(
+                "No se obtuvieron mediciones verificadas."
+            )
+
+        if errores:
+            resultado.append(
+                f"Estaciones con errores de consulta: {errores}"
+            )
+
+        resultado.append(
+            "Se consultaron hasta tres estaciones. "
+            "Las mediciones pueden no ser recientes."
+        )
+
+        return "\n".join(resultado)
+
+    except ValueError:
+        return "OpenAQ: revisar la configuracion de OPENAQ_API_KEY."
+
+    except Exception as error:
+        return (
+            "OpenAQ: no fue posible consultar el servicio. "
+            f"Tipo de error: {type(error).__name__}."
+        )
+
+
+def consultar_gdacs_actual():
+
+    from ..apis.gdacs import GDACSAPI
+    from concurrent.futures import ThreadPoolExecutor
+    import requests
+
+    api = GDACSAPI()
+
+    hoy = datetime.now(
+        ZoneInfo(ZONA_HORARIA)
+    ).date()
+
+    inicio = hoy - timedelta(days=7)
+
+    def consultar(tipo, nivel):
+
+        try:
+            respuesta = requests.get(
+                api.BASE_URL,
+                params={
+                    "eventlist": tipo,
+                    "fromdate": inicio.isoformat(),
+                    "todate": hoy.isoformat(),
+                    "alertlevel": nivel,
+                    "pagesize": 100,
+                    "pagenumber": 1
+                },
+                timeout=(5, 10)
+            )
+
+            respuesta.raise_for_status()
+
+            return respuesta.json().get("features", []), False
+
+        except Exception:
+            return [], True
+
+    combinaciones = [
+        (tipo, nivel)
+        for tipo in api.TIPOS_EVENTOS
+        for nivel in api.NIVELES_ALERTA
+    ]
+
+    with ThreadPoolExecutor(max_workers=6) as ejecutor:
+
+        respuestas = list(ejecutor.map(
+            lambda par: consultar(*par),
+            combinaciones
+        ))
+
+    eventos = {}
+    errores = 0
+
+    for registros, fallo in respuestas:
+
+        errores += int(fallo)
+
+        for evento in registros:
+
+            p = evento.get("properties", {})
+
+            clave = (
+                p.get("eventtype"),
+                p.get("eventid")
+            )
+
+            eventos[clave] = p
+
+    tipos = {
+        "EQ": "Terremoto",
+        "FL": "Inundacion",
+        "TC": "Ciclon tropical",
+        "VO": "Erupcion volcanica",
+        "WF": "Incendio forestal",
+        "DR": "Sequia"
+    }
+
+    resultado = [
+        "GDACS - Consulta internacional",
+        f"Periodo consultado: {inicio} hasta {hoy}",
+        f"Eventos recuperados: {len(eventos)}"
+    ]
+
+    ordenados = sorted(
+        eventos.values(),
+        key=lambda p: str(p.get("fromdate") or ""),
+        reverse=True
+    )
+
+    for p in ordenados[:8]:
+
+        tipo = tipos.get(
+            p.get("eventtype"),
+            p.get("eventtype")
+        )
+
+        resultado.append(
+            f"- {tipo} | "
+            f"{p.get('country')} | "
+            f"Nivel: {p.get('alertlevel')} | "
+            f"Fecha: {p.get('fromdate')}"
+        )
+
+    if errores:
+        resultado.append(
+            f"Consultas con error: {errores}. "
+            "Resultados incompletos."
+        )
+
+    resultado.append(
+        "Consulta limitada a una pagina por tipo y nivel. "
+        "No constituye un inventario completo de eventos."
+    )
+
+    return "\n".join(resultado)
+
+
+def consultar_fuentes_directas(mensaje):
+
+    texto = normalizar(mensaje)
+
+
+    if any(p in texto for p in (
+        "openaq", "calidad del aire", "pm2.5", "pm10"
+    )):
+        return consultar_openaq_actual()
+
+    if "gdacs" in texto and any(p in texto for p in (
+        "actual", "hoy", "reciente", "ultimos"
+    )):
+        return consultar_gdacs_actual()
+
+    if "gdacs" in texto:
+
+        return resumen_fuente(
+            "GDACS - Eventos naturales registrados",
+            BASE_DIR / "datos/clima/gdacs/eventos_gdacs.csv"
+        ) + (
+            "\n\nSon registros almacenados, "
+            "no alertas actuales verificadas."
+        )
+
+    if "nasa power" in texto:
+
+        return resumen_fuente(
+            "NASA POWER - Datos historicos de Huanuco",
+            BASE_DIR /
+            "datos/clima/nasa_power/huanuco_historico_nasa.csv"
+        )
+
+    if any(p in texto for p in (
+        "openaq",
+        "calidad del aire",
+        "pm2.5",
+        "pm10"
+    )):
+
+        return (
+            "Clima-IA dispone de una integracion con OpenAQ. "
+            "Sin embargo, no hay mediciones de calidad del aire "
+            "verificadas disponibles para esta consulta. "
+            "No se proporcionaran valores inventados."
+        )
+
+    if any(p in texto for p in (
+        "predicciones de tus modelos",
+        "predicciones propias",
+        "predicciones de los modelos",
+        "que predicen tus modelos",
+        "que predicen los modelos"
+    )):
+
+        return (
+            "Los seis modelos Random Forest de Clima-IA "
+            "predicen temperatura, precipitacion y radiacion solar "
+            "a partir de Open-Meteo y NASA POWER.\n\n"
+            + obtener_predicciones()
+        )
+
+    if any(p in texto for p in (
+        "tendencias climaticas se detectaron",
+        "tendencias climaticas registradas"
+    )):
+
+        resultados = []
+
+        for ruta in sorted(
+            RUTAS["tendencias"].glob("tendencias_*.csv")
+        ):
+
+            resultados.append(
+                resumen_fuente(ruta.stem, ruta, 10)
+            )
+
+        return (
+            "\n\n".join(resultados)
+            if resultados
+            else "No hay resultados de tendencias disponibles."
+        )
+
+    return None
+
+
 def obtener_contexto_climatico(mensaje=""):
 
     texto = normalizar(mensaje)
