@@ -1,0 +1,11 @@
+MODELO: gpt2
+DISPOSITIVO: gpu
+CONFIGURACION: 1
+PROMPT: La historia y cultura del Perú
+
+TEXTO GENERADO:
+La historia y cultura del Perú es rica en tradiciones musicales, artísticas, deportivas y culturales. Su identidad cultural se basa principalmente de la etnia incaica. La cultura peruana está formada por numerosas comunidades de origen indígena que comparten características culturales y culturales con culturas de otros continentes. Las festividades populares incluyen danzas, musicales y festivales literarios. También forman parte importante de las actividades económicas y políticas de los habitantes de diversas regiones del país.
+
+Los orígenes culturales del Perú están relacionados estrechamente con el mundo colonial; la civilización incaica se desarrolló durante siglos
+
+TIEMPO: 0.8479 segundos

@@ -1,0 +1,92 @@
+[
+    {
+        "fecha": "2026-11-16T12:03:34.233420",
+        "modelo": "gpt2",
+        "dispositivo": "cpu",
+        "configuracion": 1,
+        "ruta_modelo": "modelos\\gpt2_cpu_config1_20261116_114126",
+        "registros_validacion": 10,
+        "eval_loss": 2.918951702239873,
+        "perplexity": 18.521860853845713,
+        "tiempo_evaluacion_segundos": 0.28,
+        "tiempo_generacion_promedio_segundos": 1.0852,
+        "memoria_vram_maxima_mb": null,
+        "ejemplos": [
+            {
+                "prompt": "La historia del Perú comienza con",
+                "texto_generado": "La historia del Perú comienza con la llegada de los españoles a América. La región de Lima fue conquistada por los españoles en el siglo XVI. La región fue conquistada por los españoles en el siglo XVII. La región fue conquistada por los españoles en el siglo XVIII. La región fue conquistada por los españoles en el siglo XIX. La región",
+                "tiempo_generacion_segundos": 1.0718
+            },
+            {
+                "prompt": "La diversidad geográfica del Perú se caracteriza por",
+                "texto_generado": "La diversidad geográfica del Perú se caracteriza por la diversidad de ecosistemas y actividades. La diversidad cultural y la diversidad de actividades contribuyen a preservar la identidad de los habitantes. La diversidad cultural y la diversidad de actividades contribuyen a preservar la identidad de los habitantes. La diversidad cultural y la diversidad de actividades contribuyen a preservar la identidad de los habitantes. La diversidad",
+                "tiempo_generacion_segundos": 1.0792
+            },
+            {
+                "prompt": "Las tradiciones culturales peruanas incluyen",
+                "texto_generado": "Las tradiciones culturales peruanas incluyen la danza, la música y la gastronomía. La cultura peruana es una de las más antiguas de América. Su principal centro de expresión es la ciudad de Lima. La ciudad es conocida por sus tradiciones culturales y culturales. La ciudad es conocida por sus tradiciones culturales y culturales. La ciudad es conocida por sus",
+                "tiempo_generacion_segundos": 1.1046
+            }
+        ]
+    },
+    {
+        "fecha": "2026-11-16T12:03:36.117756",
+        "modelo": "gpt2",
+        "dispositivo": "gpu",
+        "configuracion": 1,
+        "ruta_modelo": "modelos\\gpt2_gpu_config1_20261116_114800",
+        "registros_validacion": 10,
+        "eval_loss": 2.932792280031287,
+        "perplexity": 18.77999636139733,
+        "tiempo_evaluacion_segundos": 0.21,
+        "tiempo_generacion_promedio_segundos": 0.3498,
+        "memoria_vram_maxima_mb": 516.31,
+        "ejemplos": [
+            {
+                "prompt": "La historia del Perú comienza con",
+                "texto_generado": "La historia del Perú comienza con la conquista incaica de la región de Lima. La región fue conquistada por los españoles en el siglo XVI. La región fue conquistada por los españoles en el siglo XVII. La región fue conquistada por los españoles en el siglo XVIII. La región fue conquistada por los españoles en el siglo XIX. La región",
+                "tiempo_generacion_segundos": 0.4138
+            },
+            {
+                "prompt": "La diversidad geográfica del Perú se caracteriza por",
+                "texto_generado": "La diversidad geográfica del Perú se caracteriza por su diversidad cultural y geográfica. La región posee una gran diversidad de ecosistemas y ecosistemas marinos. La región posee una gran diversidad de ecosistemas marinos. La región posee una gran diversidad de ecosistemas marinos. La región posee una gran diversidad de ecosistemas marinos. La región posee una gran diversidad de ecosistemas marinos. La región",
+                "tiempo_generacion_segundos": 0.3001
+            },
+            {
+                "prompt": "Las tradiciones culturales peruanas incluyen",
+                "texto_generado": "Las tradiciones culturales peruanas incluyen la danza, la música y la gastronomía. La cultura peruana es una de las más antiguas de América. Su principal centro de expresión es la ciudad de Lima. La ciudad es conocida por sus tradiciones culturales y culturales. La ciudad es conocida por sus tradiciones culturales y culturales. La ciudad es conocida por sus",
+                "tiempo_generacion_segundos": 0.3355
+            }
+        ]
+    },
+    {
+        "fecha": "2026-11-16T12:03:41.540776",
+        "modelo": "qwen",
+        "dispositivo": "gpu",
+        "configuracion": 2,
+        "ruta_modelo": "modelos\\qwen_gpu_config2_20261116_120124",
+        "registros_validacion": 10,
+        "eval_loss": 4.106496657917206,
+        "perplexity": 60.73357394466769,
+        "tiempo_evaluacion_segundos": 0.28,
+        "tiempo_generacion_promedio_segundos": 1.1345,
+        "memoria_vram_maxima_mb": 2012.58,
+        "ejemplos": [
+            {
+                "prompt": "La historia del Perú comienza con",
+                "texto_generado": "La historia del Perú comienza con la llegada de los españoles al territorio peruano. Este proceso produjo importantes transformaciones políticas, económicas, sociales y culturales. La conquista significó el fin del gobierno imperial incaico. El Perú conserva una amplia variedad de paisajes,",
+                "tiempo_generacion_segundos": 1.1576
+            },
+            {
+                "prompt": "La diversidad geográfica del Perú se caracteriza por",
+                "texto_generado": "La diversidad geográfica del Perú se caracteriza por su gran diversidad de paisajes. Tradicionalmente se reconocen tres grandes regiones naturales: costa, sierra y selva. Cada una posee características climáticas, económicas y culturales particulares. La región de Cusco es conocida por sus paisajes",
+                "tiempo_generacion_segundos": 1.1007
+            },
+            {
+                "prompt": "Las tradiciones culturales peruanas incluyen",
+                "texto_generado": "Las tradiciones culturales peruanas incluyen la conservación de los espacios históricos, el desarrollo de las actividades agrícolas y comerciales, el fin del dominio español, el fin del siglo XV y el XVI, el fin del siglo XV y XVI, el fin del siglo XV y XVI, el",
+                "tiempo_generacion_segundos": 1.1453
+            }
+        ]
+    }
+]

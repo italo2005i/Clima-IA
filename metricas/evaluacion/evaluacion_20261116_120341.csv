@@ -1,0 +1,4 @@
+modelo,dispositivo,configuracion,ruta_modelo,registros_validacion,eval_loss,perplexity,tiempo_evaluacion_segundos,tiempo_generacion_promedio_segundos,memoria_vram_maxima_mb
+gpt2,cpu,1,modelos\gpt2_cpu_config1_20261116_114126,10,2.918951702239873,18.521860853845713,0.28,1.0852,
+gpt2,gpu,1,modelos\gpt2_gpu_config1_20261116_114800,10,2.932792280031287,18.77999636139733,0.21,0.3498,516.31
+qwen,gpu,2,modelos\qwen_gpu_config2_20261116_120124,10,4.106496657917206,60.73357394466769,0.28,1.1345,2012.58

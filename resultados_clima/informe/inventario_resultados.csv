@@ -1,0 +1,17 @@
+﻿resultado,archivo,estado,registros,cantidad_columnas
+Evaluación de modelos,evaluacion_modelos.csv,DISPONIBLE,6,6
+Análisis de temperatura,analisis_temperatura.csv,DISPONIBLE,10,11
+Análisis de precipitación,analisis_precipitacion.csv,DISPONIBLE,6,11
+Análisis de radiación solar,analisis_radiacion_solar.csv,DISPONIBLE,6,11
+Alertas climáticas,alertas_climaticas.csv,DISPONIBLE,2047,8
+Predicciones de siete días,predicciones_7_dias.csv,DISPONIBLE,7,7
+Comparación de modelos,comparacion_modelos.csv,DISPONIBLE,6,10
+Tendencia: promedios_anuales_precipitacion,promedios_anuales_precipitacion.csv,DISPONIBLE,6,3
+Tendencia: promedios_anuales_radiacion_solar,promedios_anuales_radiacion_solar.csv,DISPONIBLE,6,3
+Tendencia: promedios_anuales_temperatura,promedios_anuales_temperatura.csv,DISPONIBLE,6,7
+Tendencia: promedios_mensuales_precipitacion,promedios_mensuales_precipitacion.csv,DISPONIBLE,12,3
+Tendencia: promedios_mensuales_radiacion_solar,promedios_mensuales_radiacion_solar.csv,DISPONIBLE,12,3
+Tendencia: promedios_mensuales_temperatura,promedios_mensuales_temperatura.csv,DISPONIBLE,12,7
+Tendencia: tendencias_precipitacion,tendencias_precipitacion.csv,DISPONIBLE,2,5
+Tendencia: tendencias_radiacion_solar,tendencias_radiacion_solar.csv,DISPONIBLE,2,5
+Tendencia: tendencias_temperatura,tendencias_temperatura.csv,DISPONIBLE,6,5

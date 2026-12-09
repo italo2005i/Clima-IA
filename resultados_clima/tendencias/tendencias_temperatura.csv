@@ -1,0 +1,7 @@
+﻿variable,pendiente_anual,intercepto,tendencia,registros
+temperatura_media_open_meteo,0.002984443256893471,0.5261893010232701,Creciente,2192
+temperatura_maxima_open_meteo,0.029245687702894513,0.41617105998122184,Creciente,2192
+temperatura_minima_open_meteo,-0.029249440682420386,0.7638870610202999,Decreciente,2192
+temperatura_media_nasa_power,0.011719419572425905,0.5269728483386346,Creciente,2192
+temperatura_maxima_nasa_power,0.010440527740604898,0.47512192558709543,Creciente,2192
+temperatura_minima_nasa_power,0.009699182976799727,0.6342046678809613,Creciente,2192

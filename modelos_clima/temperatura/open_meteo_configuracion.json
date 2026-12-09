@@ -1,0 +1,29 @@
+{
+    "variable": "temperatura",
+    "fuente": "open_meteo",
+    "columna_objetivo": "temperatura_media_open_meteo",
+    "horizonte_dias": 7,
+    "algoritmo": "RandomForestRegressor",
+    "registros_entrenamiento": 1729,
+    "registros_prueba": 433,
+    "caracteristicas": [
+        "lag_1",
+        "lag_2",
+        "lag_3",
+        "lag_7",
+        "lag_14",
+        "lag_30",
+        "promedio_7",
+        "promedio_14",
+        "promedio_30",
+        "mes",
+        "dia",
+        "dia_semana",
+        "dia_anual"
+    ],
+    "fecha_inicio": "2020-01-01",
+    "fecha_fin": "2025-12-31",
+    "mae": 0.42482193223779185,
+    "rmse": 0.5557467558647292,
+    "r2": 0.6452177100717529
+}

@@ -1,0 +1,6 @@
+modelo,configuracion,dispositivo,perplexity,eval_loss,tiempo_generacion_segundos,tiempo_evaluacion_segundos,memoria_vram_mb,archivo_origen
+gpt2,1,CPU,18.521860853845713,2.918951702239873,1.1174,0.27,,metricas\evaluacion\evaluacion_20261116_114936.csv
+gpt2,1,GPU,18.77999636139733,2.932792280031287,0.3514,0.19,516.31,metricas\evaluacion\evaluacion_20261116_114936.csv
+gpt2,1,CPU,18.521860853845713,2.918951702239873,1.0852,0.28,,metricas\evaluacion\evaluacion_20261116_120341.csv
+gpt2,1,GPU,18.77999636139733,2.932792280031287,0.3498,0.21,516.31,metricas\evaluacion\evaluacion_20261116_120341.csv
+qwen,2,GPU,60.73357394466769,4.106496657917206,1.1345,0.28,2012.58,metricas\evaluacion\evaluacion_20261116_120341.csv

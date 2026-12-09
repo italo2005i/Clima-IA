@@ -1,0 +1,220 @@
+=================================================================
+                 INFORME CLIMÁTICO - CLIMA IA
+=================================================================
+
+Fecha de generación: 01/12/2026 16:50:50
+Ubicación de estudio: Huánuco, Perú
+Periodo histórico previsto: 2020-2025
+Horizonte de predicción: 7 días
+
+=================================================================
+1. RESULTADOS DEL ANÁLISIS CLIMÁTICO
+=================================================================
+
+ANÁLISIS DE TEMPERATURA
+-----------------------------------------------------------------
+                   Unnamed: 0  count        mean      std    min         25%         50%         75%    max  valores_nulos  valores_unicos
+ temperatura_media_open_meteo 2192.0    0.535141 0.131552    0.0    0.450704    0.535211    0.619718    1.0              0              64
+temperatura_maxima_open_meteo 2192.0    0.503888 0.134894    0.0    0.424242    0.500000    0.590909    1.0              0             110
+temperatura_minima_open_meteo 2192.0    0.676159 0.168963    0.0    0.590000    0.715000    0.800000    1.0              0              94
+ temperatura_media_nasa_power 2192.0    0.562123 0.140976    0.0    0.472292    0.566121    0.658690    1.0              0             505
+temperatura_maxima_nasa_power 2192.0    0.506436 0.150393    0.0    0.407986    0.509549    0.604384    1.0              0             692
+temperatura_minima_nasa_power 2192.0    0.663296 0.161374    0.0    0.594778    0.689555    0.766925    1.0              0             647
+                          dia 2192.0   15.732664 8.803378    1.0    8.000000   16.000000   23.000000   31.0              0              31
+                          mes 2192.0    6.521898 3.449773    1.0    4.000000    7.000000   10.000000   12.0              0              12
+                          año 2192.0 2022.499544 1.708571 2020.0 2021.000000 2022.500000 2024.000000 2025.0              0               6
+                   dia_semana 2192.0    2.999544 2.000114    0.0    1.000000    3.000000    5.000000    6.0              0               7
+
+ANÁLISIS DE PRECIPITACIÓN
+-----------------------------------------------------------------
+              Unnamed: 0  count        mean      std    min         25%         50%         75%    max  valores_nulos  valores_unicos
+precipitacion_open_meteo 2192.0    0.059316 0.103907    0.0    0.002825    0.019774    0.064972    1.0              0             161
+precipitacion_nasa_power 2192.0    0.014682 0.045468    0.0    0.000000    0.000238    0.010008    1.0              0             450
+                     dia 2192.0   15.732664 8.803378    1.0    8.000000   16.000000   23.000000   31.0              0              31
+                     mes 2192.0    6.521898 3.449773    1.0    4.000000    7.000000   10.000000   12.0              0              12
+                     año 2192.0 2022.499544 1.708571 2020.0 2021.000000 2022.500000 2024.000000 2025.0              0               6
+              dia_semana 2192.0    2.999544 2.000114    0.0    1.000000    3.000000    5.000000    6.0              0               7
+
+ANÁLISIS DE RADIACIÓN SOLAR
+-----------------------------------------------------------------
+                Unnamed: 0  count        mean      std    min         25%         50%         75%    max  valores_nulos  valores_unicos
+radiacion_solar_open_meteo 2192.0    0.584151 0.153895    0.0    0.497114    0.603105    0.692277    1.0              0            1089
+radiacion_solar_nasa_power 2192.0    0.523313 0.151996    0.0    0.420415    0.523398    0.621387    1.0              0            2035
+                       dia 2192.0   15.732664 8.803378    1.0    8.000000   16.000000   23.000000   31.0              0              31
+                       mes 2192.0    6.521898 3.449773    1.0    4.000000    7.000000   10.000000   12.0              0              12
+                       año 2192.0 2022.499544 1.708571 2020.0 2021.000000 2022.500000 2024.000000 2025.0              0               6
+                dia_semana 2192.0    2.999544 2.000114    0.0    1.000000    3.000000    5.000000    6.0              0               7
+
+=================================================================
+2. TENDENCIAS CLIMÁTICAS
+=================================================================
+
+ARCHIVO: promedios_anuales_precipitacion.csv
+-----------------------------------------------------------------
+ año  precipitacion_open_meteo  precipitacion_nasa_power
+2020                  0.046448                  0.015449
+2021                  0.056567                  0.015705
+2022                  0.063145                  0.013154
+2023                  0.056753                  0.013506
+2024                  0.061398                  0.011945
+2025                  0.071612                  0.018336
+
+ARCHIVO: promedios_anuales_radiacion_solar.csv
+-----------------------------------------------------------------
+ año  radiacion_solar_open_meteo  radiacion_solar_nasa_power
+2020                    0.568410                    0.528527
+2021                    0.563356                    0.528727
+2022                    0.602439                    0.549022
+2023                    0.592351                    0.515593
+2024                    0.597538                    0.507148
+2025                    0.580819                    0.510890
+
+ARCHIVO: promedios_anuales_temperatura.csv
+-----------------------------------------------------------------
+ año  temperatura_media_open_meteo  temperatura_maxima_open_meteo  temperatura_minima_open_meteo  temperatura_media_nasa_power  temperatura_maxima_nasa_power  temperatura_minima_nasa_power
+2020                      0.558301                       0.467213                       0.756940                      0.552663                       0.495257                       0.651468
+2021                      0.519275                       0.449170                       0.729452                      0.516846                       0.460633                       0.637659
+2022                      0.481883                       0.454961                       0.642712                      0.525927                       0.505163                       0.613362
+2023                      0.551148                       0.522603                       0.658356                      0.600963                       0.536473                       0.697268
+2024                      0.607827                       0.574143                       0.692869                      0.656302                       0.588739                       0.731421
+2025                      0.492147                       0.555147                       0.576356                      0.519806                       0.452159                       0.648441
+
+ARCHIVO: promedios_mensuales_precipitacion.csv
+-----------------------------------------------------------------
+ mes  precipitacion_open_meteo  precipitacion_nasa_power
+   1                  0.115379                  0.025406
+   2                  0.103157                  0.022743
+   3                  0.109714                  0.024723
+   4                  0.051224                  0.013827
+   5                  0.037817                  0.006269
+   6                  0.031356                  0.010599
+   7                  0.014550                  0.009541
+   8                  0.025044                  0.005203
+   9                  0.025973                  0.004600
+  10                  0.046276                  0.006337
+
+ARCHIVO: promedios_mensuales_radiacion_solar.csv
+-----------------------------------------------------------------
+ mes  radiacion_solar_open_meteo  radiacion_solar_nasa_power
+   1                    0.548995                    0.492993
+   2                    0.549529                    0.475585
+   3                    0.513124                    0.468308
+   4                    0.557458                    0.501044
+   5                    0.551938                    0.498702
+   6                    0.541505                    0.517674
+   7                    0.603163                    0.598742
+   8                    0.640874                    0.588842
+   9                    0.649717                    0.504342
+  10                    0.655567                    0.564736
+
+ARCHIVO: promedios_mensuales_temperatura.csv
+-----------------------------------------------------------------
+ mes  temperatura_media_open_meteo  temperatura_maxima_open_meteo  temperatura_minima_open_meteo  temperatura_media_nasa_power  temperatura_maxima_nasa_power  temperatura_minima_nasa_power
+   1                      0.536499                       0.421228                       0.763172                      0.580252                       0.444066                       0.721746
+   2                      0.553853                       0.436364                       0.782588                      0.574315                       0.447033                       0.720730
+   3                      0.527336                       0.415160                       0.767688                      0.552931                       0.424064                       0.713910
+   4                      0.532316                       0.453409                       0.719056                      0.572355                       0.466435                       0.710735
+   5                      0.503180                       0.483830                       0.656989                      0.536537                       0.494232                       0.641938
+   6                      0.411581                       0.485606                       0.543333                      0.447705                       0.469420                       0.543708
+   7                      0.418825                       0.546391                       0.484409                      0.414283                       0.488375                       0.463582
+   8                      0.481599                       0.565942                       0.534247                      0.503880                       0.535511                       0.567724
+   9                      0.579812                       0.602357                       0.621944                      0.604821                       0.570640                       0.684977
+  10                      0.652658                       0.593516                       0.729140                      0.676465                       0.627520                       0.734230
+
+ARCHIVO: tendencias_precipitacion.csv
+-----------------------------------------------------------------
+                variable  pendiente_anual  intercepto   tendencia  registros
+precipitacion_open_meteo         0.002240    0.052596   Creciente       2192
+precipitacion_nasa_power        -0.000104    0.014995 Decreciente       2192
+
+ARCHIVO: tendencias_radiacion_solar.csv
+-----------------------------------------------------------------
+                  variable  pendiente_anual  intercepto   tendencia  registros
+radiacion_solar_open_meteo         0.007430    0.561867   Creciente       2192
+radiacion_solar_nasa_power        -0.002912    0.532047 Decreciente       2192
+
+ARCHIVO: tendencias_temperatura.csv
+-----------------------------------------------------------------
+                     variable  pendiente_anual  intercepto   tendencia  registros
+ temperatura_media_open_meteo         0.002984    0.526189   Creciente       2192
+temperatura_maxima_open_meteo         0.029246    0.416171   Creciente       2192
+temperatura_minima_open_meteo        -0.029249    0.763887 Decreciente       2192
+ temperatura_media_nasa_power         0.011719    0.526973   Creciente       2192
+temperatura_maxima_nasa_power         0.010441    0.475122   Creciente       2192
+temperatura_minima_nasa_power         0.009699    0.634205   Creciente       2192
+
+=================================================================
+3. ALERTAS CLIMÁTICAS
+=================================================================
+Registros analizados: 2047
+     fecha       categoria                      variable  valor_normalizado                       tipo_alerta  limite_inferior  limite_superior     fuente
+2020-01-01   precipitacion      precipitacion_open_meteo           0.378531   Precipitación inusualmente alta         0.000000         0.266808 Open-Meteo
+2020-01-02   precipitacion      precipitacion_nasa_power           0.120458   Precipitación inusualmente alta         0.000000         0.075289 NASA POWER
+2020-01-03   precipitacion      precipitacion_nasa_power           0.121530   Precipitación inusualmente alta         0.000000         0.075289 NASA POWER
+2020-01-06     temperatura  temperatura_media_open_meteo           0.802817     Temperatura inusualmente alta         0.323944         0.746479 Open-Meteo
+2020-01-06     temperatura temperatura_minima_open_meteo           0.920000     Temperatura inusualmente alta         0.340000         0.890000 Open-Meteo
+2020-01-07     temperatura  temperatura_media_nasa_power           0.790932     Temperatura inusualmente alta         0.325630         0.780856 NASA POWER
+2020-01-08   precipitacion      precipitacion_nasa_power           0.209103   Precipitación inusualmente alta         0.000000         0.075289 NASA POWER
+2020-01-12 radiacion_solar    radiacion_solar_open_meteo           0.848726 Radiación solar inusualmente alta         0.299761         0.798846 Open-Meteo
+2020-01-15     temperatura temperatura_maxima_nasa_power           0.240451     Temperatura inusualmente baja         0.257899         0.744792 NASA POWER
+2020-01-18 radiacion_solar    radiacion_solar_nasa_power           0.250469 Radiación solar inusualmente baja         0.271400         0.781698 NASA POWER
+2020-01-18     temperatura temperatura_maxima_open_meteo           0.090909     Temperatura inusualmente baja         0.272727         0.727273 Open-Meteo
+2020-01-18 radiacion_solar    radiacion_solar_open_meteo           0.150080 Radiación solar inusualmente baja         0.299761         0.798846 Open-Meteo
+2020-01-20     temperatura  temperatura_media_open_meteo           0.760563     Temperatura inusualmente alta         0.323944         0.746479 Open-Meteo
+2020-01-20     temperatura temperatura_minima_open_meteo           0.900000     Temperatura inusualmente alta         0.340000         0.890000 Open-Meteo
+2020-01-21     temperatura temperatura_minima_open_meteo           0.990000     Temperatura inusualmente alta         0.340000         0.890000 Open-Meteo
+
+Nota: estas alertas son indicadores estadísticos de valores atípicos, no avisos meteorológicos oficiales.
+
+=================================================================
+4. EVALUACIÓN DE MODELOS PREDICTIVOS
+=================================================================
+       variable     fuente    MAE   RMSE      R2  registros_evaluados
+    temperatura open_meteo 0.4248 0.5557  0.6452                  433
+    temperatura nasa_power 0.5071 0.6607  0.6568                  433
+  precipitacion open_meteo 2.4945 3.9973  0.1137                  433
+  precipitacion nasa_power 1.6334 2.8664 -0.0012                  433
+radiacion_solar open_meteo 2.7850 3.6889  0.1364                  433
+radiacion_solar nasa_power 0.6134 0.7746  0.2593                  433
+
+Interpretación: MAE y RMSE representan errores; valores menores son mejores. R² mide el ajuste predictivo.
+
+=================================================================
+5. COMPARACIÓN DE MODELOS
+=================================================================
+       variable     fuente    mae   rmse      r2  registros_evaluados  puesto_mae  puesto_rmse  puesto_r2  puntuacion
+  precipitacion nasa_power 1.6334 2.8664 -0.0012                  433         1.0          1.0        2.0         4.0
+  precipitacion open_meteo 2.4945 3.9973  0.1137                  433         2.0          2.0        1.0         5.0
+radiacion_solar nasa_power 0.6134 0.7746  0.2593                  433         1.0          1.0        1.0         3.0
+radiacion_solar open_meteo 2.7850 3.6889  0.1364                  433         2.0          2.0        2.0         6.0
+    temperatura open_meteo 0.4248 0.5557  0.6452                  433         1.0          1.0        2.0         4.0
+    temperatura nasa_power 0.5071 0.6607  0.6568                  433         2.0          2.0        1.0         5.0
+
+=================================================================
+6. PREDICCIONES CLIMÁTICAS
+=================================================================
+Cantidad de fechas predichas: 7
+     fecha  temperatura_open_meteo  temperatura_nasa_power  precipitacion_open_meteo  precipitacion_nasa_power  radiacion_solar_open_meteo  radiacion_solar_nasa_power
+2026-01-01               18.596498               10.816601                  4.469584                  2.849521                   19.640067                    3.372266
+2026-01-02               18.575978               10.784598                  6.144102                  1.801887                   20.434884                    3.601748
+2026-01-03               18.629075               10.834665                  9.397799                  1.305145                   20.811791                    3.636431
+2026-01-04               18.684215               10.868769                  9.904483                  2.421487                   20.185912                    3.546690
+2026-01-05               18.814141               10.914291                  9.297174                  1.904576                   19.826374                    3.561657
+2026-01-06               19.061879               10.921412                  7.907341                  1.144954                   19.834092                    3.786510
+2026-01-07               18.964364               10.716805                  5.448526                  1.244962                   20.176282                    3.793880
+
+Primera fecha: 2026-01-01
+Última fecha: 2026-01-07
+
+Nota: las predicciones corresponden al periodo posterior al último registro histórico disponible. No representan necesariamente el pronóstico meteorológico actual.
+
+=================================================================
+7. CONCLUSIÓN GENERAL
+=================================================================
+Clima-IA integra información meteorológica de Open-Meteo y NASA POWER para analizar temperatura, precipitación y radiación solar.
+El sistema incorpora procesamiento de datos, análisis histórico, tendencias, alertas estadísticas, entrenamiento y evaluación de modelos, además de predicciones a siete días.
+Los resultados deben interpretarse considerando las diferencias entre fuentes, unidades y capacidad predictiva de cada modelo.
+
+=================================================================
+                 FIN DEL INFORME
+=================================================================

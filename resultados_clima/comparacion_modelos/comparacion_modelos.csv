@@ -1,0 +1,7 @@
+variable,fuente,mae,rmse,r2,registros_evaluados,puesto_mae,puesto_rmse,puesto_r2,puntuacion
+precipitacion,nasa_power,1.6334,2.8664,-0.0012,433,1.0,1.0,2.0,4.0
+precipitacion,open_meteo,2.4945,3.9973,0.1137,433,2.0,2.0,1.0,5.0
+radiacion_solar,nasa_power,0.6134,0.7746,0.2593,433,1.0,1.0,1.0,3.0
+radiacion_solar,open_meteo,2.785,3.6889,0.1364,433,2.0,2.0,2.0,6.0
+temperatura,open_meteo,0.4248,0.5557,0.6452,433,1.0,1.0,2.0,4.0
+temperatura,nasa_power,0.5071,0.6607,0.6568,433,2.0,2.0,1.0,5.0

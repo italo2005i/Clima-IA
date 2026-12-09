@@ -1,0 +1,29 @@
+{
+    "variable": "radiacion_solar",
+    "fuente": "nasa_power",
+    "columna_objetivo": "radiacion_solar_nasa_power",
+    "horizonte_dias": 7,
+    "algoritmo": "RandomForestRegressor",
+    "registros_entrenamiento": 1729,
+    "registros_prueba": 433,
+    "caracteristicas": [
+        "lag_1",
+        "lag_2",
+        "lag_3",
+        "lag_7",
+        "lag_14",
+        "lag_30",
+        "promedio_7",
+        "promedio_14",
+        "promedio_30",
+        "mes",
+        "dia",
+        "dia_semana",
+        "dia_anual"
+    ],
+    "fecha_inicio": "2020-01-01",
+    "fecha_fin": "2025-12-31",
+    "mae": 0.6133979599602025,
+    "rmse": 0.7745836613677679,
+    "r2": 0.2593147722129103
+}

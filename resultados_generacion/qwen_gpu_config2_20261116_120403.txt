@@ -1,0 +1,9 @@
+MODELO: qwen
+DISPOSITIVO: gpu
+CONFIGURACION: 2
+PROMPT: La cultura peruana se caracteriza por
+
+TEXTO GENERADO:
+La cultura peruana se caracteriza por su desarrollo de los españoles. Este proceso produjo importantes transformaciones políticas, económicas y culturales. La conquista significó el fin del gobierno imperial incaico. Su principal centro político fue Lima, ubicado en la actual región de Áncash. Este proceso produjo importantes cambios sociales, económicos y culturales. La conquista significó el fin del gobierno imperial incaico. Su principal centro político fue Lima, ubicado en la actual región de Á
+
+TIEMPO: 1.8125 segundos

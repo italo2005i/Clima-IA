@@ -1,0 +1,3 @@
+modelo,dispositivo,configuracion,ruta_modelo,registros_validacion,eval_loss,perplexity,tiempo_evaluacion_segundos,tiempo_generacion_promedio_segundos,memoria_vram_maxima_mb
+gpt2,cpu,1,modelos\gpt2_cpu_config1_20261116_114126,10,2.918951702239873,18.521860853845713,0.27,1.1174,
+gpt2,gpu,1,modelos\gpt2_gpu_config1_20261116_114800,10,2.932792280031287,18.77999636139733,0.19,0.3514,516.31

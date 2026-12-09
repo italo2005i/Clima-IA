@@ -1,0 +1,4 @@
+modelo,configuracion,dispositivo,tiempo_entrenamiento_segundos,perplexity,eval_loss,ram_mb,vram_mb,archivo_origen
+gpt2,1,CPU,199.17,17.112133026123047,2.839787721633911,2724.41,,metricas\cpu\gpt2_config1_cpu_20261116_114126.csv
+gpt2,1,GPU,19.71,17.31513214111328,2.851580858230591,1541.66,2396.87,metricas\gpu\gpt2_config1_gpu_20261116_114800.csv
+qwen,2,GPU,59.65,58.69260787963867,4.0723137855529785,2881.24,9460.36,metricas\gpu\qwen_config2_gpu_20261116_120124.csv

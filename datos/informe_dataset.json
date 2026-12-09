@@ -1,0 +1,12 @@
+{
+    "fecha_generacion": "2026-11-16T11:40:30.119427",
+    "archivo_origen": "datos\\dataset.txt",
+    "total_registros": 51,
+    "registros_entrenamiento": 41,
+    "registros_validacion": 10,
+    "porcentaje_entrenamiento": 80.39,
+    "porcentaje_validacion": 19.61,
+    "total_palabras": 1681,
+    "semilla": 42,
+    "duplicados_eliminados": "Si"
+}

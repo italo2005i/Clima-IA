@@ -1,0 +1,62 @@
+{
+    "temperatura_media_open_meteo": {
+        "minimo": 15.4,
+        "maximo": 22.5,
+        "escala": 0.14084507042253522,
+        "desplazamiento": -2.1690140845070425
+    },
+    "temperatura_maxima_open_meteo": {
+        "minimo": 17.8,
+        "maximo": 31.0,
+        "escala": 0.07575757575757576,
+        "desplazamiento": -1.3484848484848486
+    },
+    "temperatura_minima_open_meteo": {
+        "minimo": 8.3,
+        "maximo": 18.3,
+        "escala": 0.1,
+        "desplazamiento": -0.8300000000000001
+    },
+    "precipitacion_open_meteo": {
+        "minimo": 0.0,
+        "maximo": 35.4,
+        "escala": 0.02824858757062147,
+        "desplazamiento": 0.0
+    },
+    "radiacion_solar_open_meteo": {
+        "minimo": 5.33,
+        "maximo": 30.45,
+        "escala": 0.039808917197452234,
+        "desplazamiento": -0.2121815286624204
+    },
+    "temperatura_media_nasa_power": {
+        "minimo": 5.99,
+        "maximo": 13.93,
+        "escala": 0.12594458438287154,
+        "desplazamiento": -0.7544080604534006
+    },
+    "temperatura_maxima_nasa_power": {
+        "minimo": 10.38,
+        "maximo": 21.9,
+        "escala": 0.08680555555555557,
+        "desplazamiento": -0.9010416666666669
+    },
+    "temperatura_minima_nasa_power": {
+        "minimo": -0.49,
+        "maximo": 9.85,
+        "escala": 0.09671179883945842,
+        "desplazamiento": 0.047388781431334626
+    },
+    "precipitacion_nasa_power": {
+        "minimo": 0.0,
+        "maximo": 83.93,
+        "escala": 0.011914690813773382,
+        "desplazamiento": 0.0
+    },
+    "radiacion_solar_nasa_power": {
+        "minimo": 1.1573,
+        "maximo": 7.5062,
+        "escala": 0.15750759974168754,
+        "desplazamiento": -0.182283545181055
+    }
+}

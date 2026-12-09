@@ -1,0 +1,36 @@
+﻿
+# Entornos virtuales
+env/
+venv/
+.venv/
+
+# Credenciales privadas
+.env
+.env.*
+!.env.example
+
+# Archivos temporales
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.cache/
+.ipynb_checkpoints/
+
+# Modelos de lenguaje pesados
+/modelos/
+*.safetensors
+pytorch_model*.bin
+checkpoint-*/
+
+# Archivos comprimidos
+*.zip
+*.rar
+*.7z
+
+# Sistema operativo
+Thumbs.db
+.DS_Store
+
+
+venv_clima/

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clima-IA | Asistente climático</title>
+<link rel="stylesheet" href="/static/css/estilos.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="app-container">
+<aside class="sidebar">
+<div class="brand"><div class="brand-icon">☁</div><div><h2>Clima-IA</h2><span>Inteligencia climática</span></div></div>
+<section class="sidebar-section"><h3>MODELOS DE IA</h3><p class="section-title">Selecciona tu asistente</p>
+<div class="model-option"><input type="radio" id="modelo-qwen" name="modelo" value="qwen" checked><label for="modelo-qwen"><span class="provider-icon qwen">Q</span><span><b>Qwen</b><small>Local · Gratuito</small></span></label></div>
+<div class="model-option"><input type="radio" id="modelo-openai" name="modelo" value="openai"><label for="modelo-openai"><span class="provider-icon openai">O</span><span><b>OpenAI</b><small>API · De pago</small></span></label></div>
+<div class="model-option"><input type="radio" id="modelo-groq" name="modelo" value="groq"><label for="modelo-groq"><span class="provider-icon groq">G</span><span><b>Groq</b><small>Gratis con límites</small></span></label></div>
+</section>
+<section class="model-information"><div class="model-status" id="estadoModelo"><span class="status-dot"></span>Consultando estado</div>
+<div class="information-item"><span>Proveedor</span><strong id="nombreProveedor">—</strong></div>
+<div class="information-item"><span>Modelo</span><strong id="nombreModelo">—</strong></div>
+<div class="information-item"><span>Tipo</span><strong id="tipoModelo">—</strong></div>
+<div class="information-item"><span>Costo</span><strong id="costoModelo">—</strong></div>
+<div class="information-item"><span>Dispositivo</span><strong id="dispositivoModelo">—</strong></div>
+<div class="information-item"><span>Estado</span><strong id="estadoConexion">—</strong></div></section>
+<section class="sidebar-section navigation"><h3>EXPLORAR</h3><button type="button" class="menu-item" id="nuevaConversacion">＋ Nueva conversación</button><button type="button" class="menu-item" onclick="preguntaRapida('¿Cuál es el pronóstico climático?')">☀ Información climática</button><button type="button" class="menu-item" onclick="preguntaRapida('¿Qué predicen los modelos propios de Clima-IA?')">▥ Predicciones propias</button><button type="button" class="menu-item" onclick="preguntaRapida('¿Qué anomalías climáticas se detectaron?')">△ Alertas climáticas</button></section>
+<div class="sidebar-bottom">Clima-IA <span>v1.0</span></div>
+</aside>
+<main class="main-content">
+<header class="topbar"><div><h3>Asistente meteorológico</h3><p>Ciencia, datos e inteligencia artificial</p></div><span class="top-tag">✦ CLIMA LAB</span></header>
+<section class="chat-container">
+<div class="welcome" id="bienvenida">
+<div class="hero"><div class="hero-copy"><span class="eyebrow">EXPLORA LA ATMÓSFERA</span><h1>El clima, más cerca.</h1><p>Descubre pronósticos, fenómenos atmosféricos y predicciones de nuestros modelos de inteligencia artificial.</p></div><div class="weather-art" aria-hidden="true"><div class="sun"></div><div class="cloud cloud-back"></div><div class="cloud cloud-front"></div><div class="rain"><i></i><i></i><i></i><i></i></div></div></div>
+<div class="welcome-heading"><h2>¿Qué quieres descubrir hoy?</h2><p>Elige una consulta o escribe tu propia pregunta.</p></div>
+<div class="suggestions">
+<button type="button" onclick="preguntaRapida('¿Cuál es el pronóstico climático para mañana?')"><span class="tile-icon">🌤️</span><span><b>Pronóstico</b><small>Explora los próximos días</small></span><em>↗</em></button>
+<button type="button" onclick="preguntaRapida('¿Qué temperaturas se esperan esta semana?')"><span class="tile-icon">🌡️</span><span><b>Temperaturas</b><small>Máximas y mínimas</small></span><em>↗</em></button>
+<button type="button" onclick="preguntaRapida('¿Qué predicen los modelos propios de Clima-IA?')"><span class="tile-icon">📊</span><span><b>Predicciones</b><small>Resultados de nuestros modelos</small></span><em>↗</em></button>
+<button type="button" onclick="preguntaRapida('¿Qué anomalías climáticas se detectaron?')"><span class="tile-icon">⚡</span><span><b>Alertas climáticas</b><small>Conoce los riesgos</small></span><em>↗</em></button>
+</div></div>
+<div class="messages" id="mensajes" aria-live="polite"></div>
+<div id="indicadorCarga" class="typing" role="status" hidden><span></span><span></span><span></span><small>Clima-IA está preparando tu respuesta…</small></div>
+</section>
+<footer class="chat-footer"><form id="formulario"><textarea id="mensaje" placeholder="Pregunta sobre el clima, la atmósfera o el medioambiente…" rows="1" required aria-label="Tu consulta"></textarea><button type="submit" id="btnEnviar" title="Enviar consulta" aria-label="Enviar consulta">➤</button></form><p class="footer-note">Clima-IA puede cometer errores. Verifica los datos importantes con fuentes oficiales.</p></footer>
+</main></div>
+<script src="/static/js/chatbot.js"></script>
+</body></html>

@@ -1,0 +1,3 @@
+﻿variable,pendiente_anual,intercepto,tendencia,registros
+radiacion_solar_open_meteo,0.007429596739349322,0.5618674788705506,Creciente,2192
+radiacion_solar_nasa_power,-0.0029121831629075126,0.532047348020989,Decreciente,2192
